@@ -14,13 +14,17 @@ TEXT = (
 )
 
 
-def main() -> None:
+def main() -> int:
+    # Competition limit: one text of at most 160 characters. Fail loudly
+    # rather than writing an entry that would be disqualified.
+    assert 1 <= len(TEXT) <= 160, f"TEXT is {len(TEXT)} chars, must be 1-160"
     output_path = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
     parent = os.path.dirname(os.path.abspath(output_path))
     os.makedirs(parent, exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(TEXT + "\n")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
